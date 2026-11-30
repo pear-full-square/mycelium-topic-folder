@@ -1,6 +1,6 @@
 # mycelium-topic-folder
 
-A topic implemented on a folder: records named by their offset, offsets given under the folder's lock, the latest record read.
+A topic on a folder: records named by their offset, offsets given under its lock, the latest read.
 
 A topic is a folder (`base-docs-avro`, "A topic is a folder"): its
 records, data change records, each a file named by its offset, on disk
