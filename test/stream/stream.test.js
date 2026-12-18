@@ -5,7 +5,7 @@ import { tmpdir } from 'bare-os'
 import { spawn } from 'bare-subprocess'
 import { fileURLToPath } from 'bare-url'
 import * as json from 'mycelium-value-json'
-import { stream, placeOf, bucketsOf, nameOf, isOffset, BUCKETS } from '../index.js'
+import { stream, placeOf, bucketsOf, nameOf, isOffset, BUCKETS } from '../../index.js'
 
 const fresh = () => mkdtempSync(join(tmpdir(), 'stream-'))
 
@@ -84,7 +84,7 @@ test('stream: senders in parallel, each its own process: every record its own of
   try {
     const folder = join(dir, 's')
     const each = 40
-    const writer = fileURLToPath(new URL('./fixtures/writer.js', import.meta.url))
+    const writer = fileURLToPath(new URL('../fixtures/writer.js', import.meta.url))
     const runs = await Promise.all([0, 1, 2, 3].map(w => new Promise(resolve => {
       const p = spawn(Bare.argv[0], [writer, folder, String(w), String(each)], { stdio: ['ignore', 'pipe', 'inherit'] })
       let out = ''

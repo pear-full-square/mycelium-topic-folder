@@ -1,5 +1,5 @@
 import test from 'brittle'
-import { record, stamp, tick, pathOf, next, latest, update, merged } from '../index.js'
+import { record, stamp, tick, pathOf, next, latest, update, merged } from '../../index.js'
 
 // A reader standing in for a repository or an execution: its files by path.
 const readerOf = files => ({
